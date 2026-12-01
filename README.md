@@ -84,4 +84,4 @@ Light, Median, and Extreme each use one shader. Mixed 12 uses twelve shaders.
 - **Coverage.** PSO acceptance measures pipeline creation. The viewer marks partial coverage, unverified counts, errors, and timeouts.
 - **Machine.** Windows 10 build 19044, GeForce RTX 5070 Ti, NVIDIA driver 32.0.16.1656. Peak commit measures the benchmark process's peak private committed memory.
 
-The CSV contains 674 measurements, including the earlier 24-input compute pass. It includes executable hashes, pipeline counts, and configuration where recorded.
+The CSV contains 703 measurements, including the earlier 24-input compute pass. It includes executable hashes, pipeline counts, and configuration where recorded.
