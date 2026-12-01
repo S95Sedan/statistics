@@ -1,88 +1,80 @@
-# XCL and VIctory benchmark statistics
+# XCL and VIctory benchmarks
 
-Offline shader translation and Direct3D 12 pipeline-state object (PSO) measurements across XCL, XSEmu, and VIctory-family builds. Data refreshed **2026-12-01 UTC**.
+Offline shader translation and Direct3D 12 pipeline-state object (PSO) measurements across XCL, XSEmu, and VIctory-family builds.
 
-[Compute pipelines](#compute-pipelines) ? [Shader translation](#shader-translation) ? [Graphics and mesh pipelines](#graphics-and-mesh-pipelines) ? [Compute range](#compute-range) ? [Methodology](#methodology) ? [Download CSV](data/benchmarks.csv)
-
-Select any screenshot to open it at full size.
+[Download benchmark CSV](https://raw.githubusercontent.com/S95Sedan/statistics/refs/heads/main/data/benchmarks.csv) (updated December 1, 2026 UTC)
 
 ## Compute pipelines
 
 48 matching guest shaders. Timings include translation and native pipeline creation.
 
-[![Desktop benchmark viewer showing cold and warm times and cold peak commit for the 48-shader compute workload](images/compute-pipelines.png)](images/compute-pipelines.png)
+[![Cold and warm pipeline times and peak commit for 48 compute shaders](images/compute-pipelines.png)](https://raw.githubusercontent.com/S95Sedan/statistics/refs/heads/main/images/compute-pipelines.png)
 
 ## Shader translation
 
 <details>
-<summary>Compute ? 48 inputs</summary>
+<summary><strong>Compute, graphics, and mesh results</strong></summary>
 
-[![Cold and warm compute shader translation times by build](images/translation-compute.png)](images/translation-compute.png)
+### Compute shaders (48 inputs)
 
-</details>
+[![Cold and warm compute shader translation times by build](images/translation-compute.png)](https://raw.githubusercontent.com/S95Sedan/statistics/refs/heads/main/images/translation-compute.png)
 
-<details>
-<summary>Graphics ? 8 inputs</summary>
+### Graphics shaders (8 inputs)
 
-[![Cold and warm graphics shader translation times by build](images/translation-graphics.png)](images/translation-graphics.png)
+[![Cold and warm graphics shader translation times by build](images/translation-graphics.png)](https://raw.githubusercontent.com/S95Sedan/statistics/refs/heads/main/images/translation-graphics.png)
 
-</details>
+### Mesh shaders (4 inputs)
 
-<details>
-<summary>Mesh ? 4 inputs</summary>
-
-[![Cold and warm mesh shader translation times and coverage by build](images/translation-mesh.png)](images/translation-mesh.png)
+[![Cold and warm mesh shader translation times and coverage by build](images/translation-mesh.png)](https://raw.githubusercontent.com/S95Sedan/statistics/refs/heads/main/images/translation-mesh.png)
 
 </details>
 
 ## Graphics and mesh pipelines
 
 <details>
-<summary>Matched shader pairs</summary>
+<summary><strong>Matched pairs and individual stage results</strong></summary>
+
+### Matched shader pairs
 
 One graphics pair and four mesh pairs use diagnostic pipeline states.
 
-[![Cold and warm matched graphics and mesh pipeline times and accepted pair counts](images/matched-pairs.png)](images/matched-pairs.png)
+[![Cold and warm pipeline times and accepted pair counts](images/matched-pairs.png)](https://raw.githubusercontent.com/S95Sedan/statistics/refs/heads/main/images/matched-pairs.png)
+
+### Individual shader stages
+
+Eight graphics inputs and four mesh inputs use synthetic companion shaders.
+
+[![Cold and warm graphics and mesh pipeline times with synthetic companions](images/stage-only-pipelines.png)](https://raw.githubusercontent.com/S95Sedan/statistics/refs/heads/main/images/stage-only-pipelines.png)
 
 </details>
 
-<details>
-<summary>Individual stages with synthetic companions</summary>
-
-Eight graphics inputs and four mesh inputs.
-
-[![Cold and warm graphics and mesh pipeline times with synthetic companions](images/stage-only-pipelines.png)](images/stage-only-pipelines.png)
-
-</details>
-
-## Compute range
+## Small compute workloads
 
 Light, Median, and Extreme each use one shader. Mixed 12 uses twelve shaders.
 
 <details>
-<summary>Cold PSO timings</summary>
+<summary><strong>Pipeline creation results</strong></summary>
 
-[![Cold elapsed time for Light, Median, Extreme, and Mixed 12 compute PSOs](images/latest-compute-cold.png)](images/latest-compute-cold.png)
+### Cold pipeline creation
+
+[![Cold pipeline times for Light, Median, Extreme, and Mixed 12](images/latest-compute-cold.png)](https://raw.githubusercontent.com/S95Sedan/statistics/refs/heads/main/images/latest-compute-cold.png)
+
+### Warm pipeline creation
+
+[![Repeat pipeline times for Light, Median, Extreme, and Mixed 12](images/latest-compute-repeat.png)](https://raw.githubusercontent.com/S95Sedan/statistics/refs/heads/main/images/latest-compute-repeat.png)
 
 </details>
 
 <details>
-<summary>Repeat PSO timings</summary>
+<summary><strong>Translation results</strong></summary>
 
-[![Repeat elapsed time for Light, Median, Extreme, and Mixed 12 compute PSOs](images/latest-compute-repeat.png)](images/latest-compute-repeat.png)
+### Cold translation
 
-</details>
+[![Cold translation times for Light, Median, and Extreme](images/translation-range-cold.png)](https://raw.githubusercontent.com/S95Sedan/statistics/refs/heads/main/images/translation-range-cold.png)
 
-<details>
-<summary>Translation only</summary>
+### Warm translation
 
-**Cold**
-
-[![Cold translation times for the Light, Median, and Extreme shaders](images/translation-range-cold.png)](images/translation-range-cold.png)
-
-**Repeat**
-
-[![Repeat translation times for the Light, Median, and Extreme shaders](images/translation-range-repeat.png)](images/translation-range-repeat.png)
+[![Repeat translation times for Light, Median, and Extreme](images/translation-range-repeat.png)](https://raw.githubusercontent.com/S95Sedan/statistics/refs/heads/main/images/translation-range-repeat.png)
 
 </details>
 
@@ -92,4 +84,4 @@ Light, Median, and Extreme each use one shader. Mixed 12 uses twelve shaders.
 - **Coverage.** PSO acceptance measures pipeline creation. The viewer marks partial coverage, unverified counts, errors, and timeouts.
 - **Machine.** Windows 10 build 19044, GeForce RTX 5070 Ti, NVIDIA driver 32.0.16.1656. Peak commit measures the benchmark process's peak private committed memory.
 
-The [CSV](data/benchmarks.csv) contains **545 current measurements** and **385 earlier measurements**, including the 24-input compute pass. It includes executable hashes, pipeline counts, and configuration where recorded.
+The CSV contains 930 measurements, including the earlier 24-input compute pass. It includes executable hashes, pipeline counts, and configuration where recorded.
